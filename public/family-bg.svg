@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" preserveAspectRatio="xMidYMax slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f8d77"/><stop offset=".55" stop-color="#a9b98f"/><stop offset="1" stop-color="#e4d5c7"/></linearGradient>
+    <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7f9a86"/><stop offset="1" stop-color="#4f6b58"/></linearGradient>
+  </defs>
+  <rect width="900" height="900" fill="url(#sky)"/>
+  <circle cx="690" cy="300" r="120" fill="#f6ebd3" opacity=".7"/>
+  <circle cx="690" cy="300" r="70" fill="#fbf3dc" opacity=".9"/>
+  <path d="M0 560 C150 480 300 520 450 500 C600 480 760 430 900 500 V900 H0Z" fill="#8fa88f" opacity=".7"/>
+  <path d="M0 640 C200 570 380 640 560 600 C700 570 800 560 900 600 V900 H0Z" fill="url(#hill)"/>
+  <!-- trees -->
+  <g fill="#3f5747" opacity=".85"><rect x="96" y="520" width="10" height="90"/><circle cx="101" cy="500" r="52"/><rect x="800" y="500" width="10" height="110"/><circle cx="805" cy="480" r="60"/></g>
+  <g fill="#c97b5a" opacity=".9"><circle cx="82" cy="490" r="9"/><circle cx="120" cy="515" r="8"/><circle cx="790" cy="470" r="9"/><circle cx="826" cy="500" r="8"/></g>
+  <!-- family -->
+  <g transform="translate(160 330)">
+    <!-- parent 1 -->
+    <g><circle cx="150" cy="70" r="40" fill="#e8c4a6"/><path d="M108 62c0-40 82-48 84 0-20-20-60-24-84 0z" fill="#5b3f2e"/>
+    <path d="M100 135c0-26 100-26 100 0v250h-100z" fill="#f4eee4"/><rect x="108" y="385" width="38" height="130" rx="10" fill="#3f5747"/><rect x="154" y="385" width="38" height="130" rx="10" fill="#3f5747"/></g>
+    <!-- parent 2 -->
+    <g><circle cx="470" cy="80" r="38" fill="#d9a98a"/><path d="M430 90c-6-50 80-60 82-4 4 30 8 60-6 80-4-40-20-60-48-60z" fill="#2f241d"/>
+    <path d="M425 140c0-24 90-24 90 0l22 120-24 6-18 60v60l-70 0v-60l-18-60-24-6z" fill="#c97b5a"/><path d="M425 355h90l8 160h-34l-12-110-12 110h-34z" fill="#6b5a4a"/></g>
+    <!-- child 1 -->
+    <g><circle cx="270" cy="250" r="30" fill="#e8c4a6"/><path d="M240 246c4-34 56-36 60 0-16-12-44-12-60 0z" fill="#8a5a3a"/>
+    <path d="M240 290c0-18 60-18 60 0v120h-60z" fill="#dcb86a"/><rect x="244" y="410" width="22" height="105" rx="8" fill="#4f6b58"/><rect x="274" y="410" width="22" height="105" rx="8" fill="#4f6b58"/></g>
+    <!-- child 2 -->
+    <g><circle cx="365" cy="300" r="26" fill="#d9a98a"/><path d="M340 296c2-30 50-30 52 0-14-10-38-10-52 0z" fill="#2f241d"/>
+    <path d="M338 334c0-16 54-16 54 0v100h-54z" fill="#7f9a86"/><rect x="342" y="434" width="20" height="81" rx="8" fill="#6b5a4a"/><rect x="368" y="434" width="20" height="81" rx="8" fill="#6b5a4a"/></g>
+    <!-- holding hands -->
+    <g stroke="#e8c4a6" stroke-width="12" stroke-linecap="round" fill="none"><path d="M192 190 Q235 250 248 295"/><path d="M296 330 Q320 340 340 345"/><path d="M392 345 Q430 330 442 255"/></g>
+  </g>
+  <path d="M0 800 C250 760 500 820 900 770 V900 H0Z" fill="#3f5747"/>
+</svg>

@@ -6,6 +6,8 @@ import { errorText } from "@/lib/api";
 import { formatDate, formatNumber, timeAgo, USAGE_LABEL } from "@/lib/format";
 import { Avatar, Button, Card, Empty, ErrorBox, FIELD, PageHeader, Pagination, Select, Skeleton } from "@/components/ui";
 import { StatusBadge } from "@/components/StatusBadge";
+import { PlanBadge } from "@/components/PlanBadge";
+import { PLAN_LABEL, STATE } from "@/lib/plan";
 
 const STATUS = [
   ["all", "All statuses"], ["verified", "Active"], ["unverified", "Not verified"], ["disabled", "Disabled"],
@@ -23,8 +25,8 @@ function csvCell(v) {
 }
 
 function exportCsv(users) {
-  const head = ["Name", "E-mail", "Status", "Usage", "Children", "Co-parents", "Active sessions", "Joined", "Last sign-in"];
-  const rows = users.map((u) => [u.name, u.email, u.disabled_at ? "Disabled" : u.is_verified ? "Active" : "Not verified", USAGE_LABEL[u.usage_mode] ?? u.usage_mode, u.children, u.co_parents, u.active_sessions, u.created_at, u.last_login_at ?? ""]);
+  const head = ["Name", "E-mail", "Status", "Plan", "Plan state", "Usage", "Children", "Co-parents", "Active sessions", "Joined", "Last sign-in"];
+  const rows = users.map((u) => [u.name, u.email, u.disabled_at ? "Disabled" : u.is_verified ? "Active" : "Not verified", PLAN_LABEL[u.subscription?.plan] ?? "", (STATE[u.subscription?.state] ?? [""])[0], USAGE_LABEL[u.usage_mode] ?? u.usage_mode, u.children, u.co_parents, u.active_sessions, u.created_at, u.last_login_at ?? ""]);
   const csv = [head, ...rows].map((r) => r.map(csvCell).join(",")).join("\r\n");
   const url = URL.createObjectURL(new Blob(["﻿" + csv], { type: "text/csv;charset=utf-8" }));
   const a = document.createElement("a");
@@ -114,11 +116,12 @@ export default function Users() {
         {data ? (
           users.length ? (
             <div className={`overflow-x-auto transition-opacity ${loading ? "opacity-60" : ""}`}>
-              <table className="w-full min-w-[900px] text-left text-[13px]">
+              <table className="w-full min-w-[1050px] text-left text-[13px]">
                 <thead className="border-b border-line text-xs text-ink-muted">
                   <tr>
                     <th scope="col" className="px-5 py-2.5 font-medium">User</th>
                     <th scope="col" className="px-3 py-2.5 font-medium">Status</th>
+                    <th scope="col" className="px-3 py-2.5 font-medium">Plan</th>
                     <th scope="col" className="px-3 py-2.5 font-medium">Usage</th>
                     <th scope="col" className="px-3 py-2.5 text-right font-medium">Children</th>
                     <th scope="col" className="px-3 py-2.5 text-right font-medium">Co-parents</th>
@@ -141,6 +144,7 @@ export default function Users() {
                         </div>
                       </td>
                       <td className="px-3 py-3"><StatusBadge user={u} /></td>
+                      <td className="px-3 py-3"><PlanBadge sub={u.subscription} /></td>
                       <td className="px-3 py-3 text-ink-soft">{USAGE_LABEL[u.usage_mode] ?? u.usage_mode}</td>
                       <td className="px-3 py-3 text-right tabular-nums text-ink-soft">{u.children}</td>
                       <td className="px-3 py-3 text-right tabular-nums text-ink-soft">{u.co_parents}</td>

@@ -9,6 +9,7 @@ import { api, errorText } from "@/lib/api";
 import { deviceLabel, formatDate, formatDateTime, timeAgo, USAGE_LABEL } from "@/lib/format";
 import { Avatar, Badge, Button, Card, DescriptionList, Empty, ErrorBox, FIELD, Modal, Skeleton, Tabs } from "@/components/ui";
 import { StatusBadge } from "@/components/StatusBadge";
+import { INTERVAL_LABEL, PLAN_LABEL, STATE, euro as eur, planNote } from "@/lib/plan";
 import { useBreadcrumb } from "@/components/Layout";
 
 const INVITE_TONE = { accepted: "good", sent: "info", pending: "info", viewed: "info", declined: "bad", rejected: "bad", cancelled: "neutral", expired: "neutral" };
@@ -151,6 +152,41 @@ export default function UserDetail() {
   const activeSessions = sessions.filter((s) => s.active).length;
   const withSchedule = children.filter((c) => c.schedule && !c.schedule.later);
   const who = user.name || user.email;
+
+  const sub = data.subscription;
+  const planSection = !sub ? <Card><Empty icon={CalendarRange} title="Plan information is not available" compact /></Card> : (() => {
+    const e = sub.entitlement;
+    const [label, tone] = STATE[e.state] ?? STATE.none;
+    return (
+      <div className="grid gap-6 lg:grid-cols-2">
+        <Card title="Current plan" action={<Badge tone={tone}>{label}</Badge>}>
+          <DescriptionList items={[
+            ["Plan", e.plan ? PLAN_LABEL[e.plan] : "No plan"],
+            ["Covered through", e.state === "none" ? "—" : e.isPayer ? "Their own payment" : "The other parent's Family plan"],
+            ["Next", planNote({ state: e.state, trial_ends_at: e.trialEndsAt, period_end: e.periodEnd, read_only_reason: e.readOnlyReason }) || "—"],
+            ["Cancelled", e.cancelAtPeriodEnd ? "Yes, access ends at the end of the period" : "No"],
+            ["Read-only until deletion", e.readOnlyUntil ? formatDate(e.readOnlyUntil) : "—"],
+          ]} />
+        </Card>
+        <Card title="Payments by this user" subtitle="Subscriptions they pay for" padded={false}>
+          {sub.subscriptions.length ? <ul className="divide-y divide-line">{sub.subscriptions.map((x) => (
+            <li key={x.id} className="flex items-center justify-between gap-3 px-5 py-3 text-[13px]">
+              <span>{PLAN_LABEL[x.plan]} · {INTERVAL_LABEL[x.interval]}<span className="block text-xs text-ink-muted">Started {formatDate(x.created_at)} · {x.source}</span></span>
+              <Badge tone={x.status === "expired" ? "neutral" : x.status === "past_due" ? "bad" : x.status === "trialing" ? "info" : "good"}>{x.status === "past_due" ? "Payment issue" : x.status}</Badge>
+            </li>))}</ul> : <Empty icon={CalendarRange} title="This user pays for nothing" compact />}
+        </Card>
+        <div className="lg:col-span-2">
+          <Card title="Payment history" subtitle="Latest events from the payment provider" padded={false}>
+            {sub.events.length ? <ul className="divide-y divide-line">{sub.events.map((x, i) => (
+              <li key={i} className="flex items-center justify-between gap-3 px-5 py-2.5 text-[13px]">
+                <span className="capitalize">{x.event_type.toLowerCase().replace(/_/g, " ")}</span>
+                <span className="tabular-nums text-ink-soft">{x.amount_cents ? eur(x.amount_cents) : "—"} · {formatDateTime(x.created_at)}</span>
+              </li>))}</ul> : <Empty icon={CalendarRange} title="No payment events yet" compact />}
+          </Card>
+        </div>
+      </div>
+    );
+  })();
 
   // ---- Sections ------------------------------------------------------------------------------
   const scheduleSection = children.length ? (
@@ -356,6 +392,7 @@ export default function UserDetail() {
           ["tasks", "Tasks", tasks.length],
           ["costs", "Costs", expenses.length],
           ["family", "Family", children.length + connections.length],
+          ["plan", "Plan"],
           ["sessions", "Sessions", activeSessions],
           ["invitations", "Invitations", invitations.length],
         ]} />
@@ -401,6 +438,7 @@ export default function UserDetail() {
           : tab === "tasks" ? tasksSection
           : tab === "costs" ? costsSection
           : tab === "family" ? <div className="grid gap-6 lg:grid-cols-2">{childrenCard}{connectionsCard}</div>
+          : tab === "plan" ? planSection
           : tab === "sessions" ? sessionsCard
           : invitationsCard}
       </div>

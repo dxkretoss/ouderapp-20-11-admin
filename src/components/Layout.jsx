@@ -1,12 +1,12 @@
 import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
-import { ChevronDown, ChevronRight, LayoutDashboard, LogOut, Menu, Search, Settings, ShieldCheck, Users, X } from "lucide-react";
+import { ChevronDown, ChevronRight, CreditCard, LayoutDashboard, LogOut, Menu, Search, Settings, Users, X } from "lucide-react";
 import { useAuth } from "@/lib/auth";
 import { Avatar } from "@/components/ui";
 
 const GROUPS = [
   { label: "Overview", items: [{ to: "/", label: "Dashboard", icon: LayoutDashboard, end: true }] },
-  { label: "Management", items: [{ to: "/users", label: "Users", icon: Users }] },
+  { label: "Management", items: [{ to: "/users", label: "Users", icon: Users }, { to: "/subscriptions", label: "Subscriptions", icon: CreditCard }] },
   { label: "Account", items: [{ to: "/settings", label: "Settings", icon: Settings }] },
 ];
 
@@ -14,6 +14,7 @@ const DEFAULT_CRUMBS = [
   [/^\/$/, [{ label: "Dashboard" }]],
   [/^\/users\/[^/]+$/, [{ label: "Users", to: "/users" }, { label: "User" }]],
   [/^\/users/, [{ label: "Users" }]],
+  [/^\/subscriptions/, [{ label: "Subscriptions" }]],
   [/^\/settings/, [{ label: "Settings" }]],
 ];
 
@@ -61,10 +62,6 @@ function Sidebar({ onNavigate }) {
         ))}
       </nav>
       <div className="border-t border-line/70 p-3">
-        <div className="mb-2 flex items-center gap-2 rounded-2xl bg-[#e9efe3] px-3 py-2 text-[11px] text-[#2f4a3a]">
-          <ShieldCheck className="size-3.5 shrink-0 text-brand" aria-hidden />
-          <span>Session ends after 30 min idle</span>
-        </div>
         <div className="flex items-center gap-2.5 rounded-lg px-1.5 py-1.5">
           <Avatar name={admin?.name} email={admin?.email} id={admin?.id} size={30} />
           <div className="min-w-0 flex-1 leading-tight">

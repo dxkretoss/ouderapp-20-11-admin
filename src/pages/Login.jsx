@@ -7,13 +7,15 @@ import { Button, ErrorBox, FIELD } from "@/components/ui";
 
 const REASONS = {
   expired: "Your session has ended. Please sign in again.",
-  idle: "You were signed out after 30 minutes without activity.",
 };
 
 /** Left half on large screens: brand visual, drawn in code (no external image, CSP-safe). */
 function BrandPanel() {
   return (
     <aside className="relative hidden overflow-hidden bg-[#3f5747] lg:flex lg:flex-col lg:justify-between lg:p-12 xl:p-16" aria-hidden="true">
+      {/* Family illustration (public/family-bg.svg), tinted moss so the text stays readable */}
+      <div className="absolute inset-0 bg-[url('/family-bg.svg')] bg-cover bg-bottom opacity-80" />
+      <div className="absolute inset-0 bg-gradient-to-b from-[#2f4a3a]/90 via-[#3f5747]/60 to-[#3f5747]/10" />
       {/* Soft shapes */}
       <div className="absolute -left-32 -top-32 size-[28rem] rounded-full bg-[#4f6b58] opacity-60 blur-3xl" />
       <div className="absolute -bottom-40 right-[-6rem] size-[32rem] rounded-full bg-[#c97b5a] opacity-25 blur-3xl" />
@@ -35,7 +37,7 @@ function BrandPanel() {
 
       {/* Middle: headline + preview cards */}
       <div className="relative">
-        <h2 className="max-w-md text-[40px] font-semibold leading-[1.1] tracking-tight text-white xl:text-5xl">
+        <h2 className="max-w-md font-serif text-[40px] font-medium italic leading-[1.15] text-white xl:text-5xl">
           Keep every family’s space safe and running smoothly.
         </h2>
         <p className="mt-4 max-w-md text-base leading-relaxed text-white/70">
@@ -62,7 +64,7 @@ function BrandPanel() {
             <span className="grid size-9 place-items-center rounded-full bg-white/90 text-[#2f4a3a]"><ShieldCheck className="size-4.5" /></span>
             <div>
               <p className="text-sm font-semibold text-white">Protected session</p>
-              <p className="text-xs text-white/60">8 h max · 30 min idle</p>
+              <p className="text-xs text-white/60">8 h max</p>
             </div>
           </div>
         </div>
@@ -138,7 +140,7 @@ export default function Login() {
             <div className="mt-8 flex items-start gap-3 rounded-[22px] bg-[#e9efe3] p-4">
               <Lock className="mt-0.5 size-4 shrink-0 text-brand" aria-hidden />
               <p className="text-xs leading-relaxed text-ink-soft">
-                Restricted area for authorised administrators only. Every sign-in and action is logged, and sessions end after 30 minutes without activity.
+                Restricted area for authorised administrators only. Every sign-in and action is logged.
               </p>
             </div>
           </div>

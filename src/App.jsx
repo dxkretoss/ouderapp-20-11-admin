@@ -9,6 +9,7 @@ import Login from "@/pages/Login";
 const Dashboard = lazy(() => import("@/pages/Dashboard"));
 const Users = lazy(() => import("@/pages/Users"));
 const UserDetail = lazy(() => import("@/pages/UserDetail"));
+const Subscriptions = lazy(() => import("@/pages/Subscriptions"));
 const Settings = lazy(() => import("@/pages/Settings"));
 
 function NotFound() {
@@ -28,6 +29,7 @@ export default function App() {
         <Route index element={<Suspense fallback={<Spinner />}><Dashboard /></Suspense>} />
         <Route path="users" element={<Suspense fallback={<Spinner />}><Users /></Suspense>} />
         <Route path="users/:id" element={<Suspense fallback={<Spinner />}><UserDetail /></Suspense>} />
+        <Route path="subscriptions" element={<Suspense fallback={<Spinner />}><Subscriptions /></Suspense>} />
         <Route path="settings" element={<Suspense fallback={<Spinner />}><Settings /></Suspense>} />
         <Route path="*" element={<NotFound />} />
       </Route>
