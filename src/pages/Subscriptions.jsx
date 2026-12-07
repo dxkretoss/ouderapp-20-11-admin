@@ -127,9 +127,9 @@ export default function Subscriptions() {
                           </div>
                         </td>
                         <td className="px-3 py-3">{PLAN_LABEL[r.plan]} · {INTERVAL_LABEL[r.interval]}</td>
-                        <td className="px-3 py-3"><div className="flex flex-wrap gap-1"><Badge tone={tone}>{label}</Badge>{r.past_due ? <Badge tone="bad">Payment issue</Badge> : null}</div></td>
+                        <td className="px-3 py-3"><div className="flex flex-wrap gap-1"><Badge tone={tone}>{label}</Badge>{r.trial_only ? <Badge tone="neutral">Trial cancelled, never paid</Badge> : null}{r.past_due ? <Badge tone="bad">Payment issue</Badge> : null}</div></td>
                         <td className="whitespace-nowrap px-3 py-3 text-ink-soft">{formatDate(r.trial_ends_at)}</td>
-                        <td className="whitespace-nowrap px-3 py-3 text-ink-soft">{r.state === "read_only" ? `Deleted ${formatDate(r.read_only_until)}` : formatDate(r.current_period_end)}</td>
+                        <td className="whitespace-nowrap px-3 py-3 text-ink-soft">{r.trial_only ? "-" : r.state === "read_only" ? `Deleted ${formatDate(r.read_only_until)}` : formatDate(r.current_period_end)}</td>
                         <td className="px-3 py-3 capitalize text-ink-soft">{r.source}</td>
                         <td className="whitespace-nowrap px-3 py-3 text-ink-soft">{formatDate(r.created_at)}</td>
                       </tr>
