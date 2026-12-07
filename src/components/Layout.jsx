@@ -1,12 +1,12 @@
 import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
-import { ChevronDown, ChevronRight, CreditCard, LayoutDashboard, LogOut, Menu, Search, Settings, Users, X } from "lucide-react";
+import { ChevronDown, ChevronRight, CreditCard, LayoutDashboard, LogOut, Menu, Search, Settings, Sparkles, Users, X } from "lucide-react";
 import { useAuth } from "@/lib/auth";
 import { Avatar } from "@/components/ui";
 
 const GROUPS = [
   { label: "Overview", items: [{ to: "/", label: "Dashboard", icon: LayoutDashboard, end: true }] },
-  { label: "Management", items: [{ to: "/users", label: "Users", icon: Users }, { to: "/subscriptions", label: "Subscriptions", icon: CreditCard }] },
+  { label: "Management", items: [{ to: "/users", label: "Users", icon: Users }, { to: "/subscriptions", label: "Subscriptions", icon: CreditCard }, { to: "/ai-usage", label: "AI usage", icon: Sparkles }] },
   { label: "Account", items: [{ to: "/settings", label: "Settings", icon: Settings }] },
 ];
 
@@ -15,6 +15,7 @@ const DEFAULT_CRUMBS = [
   [/^\/users\/[^/]+$/, [{ label: "Users", to: "/users" }, { label: "User" }]],
   [/^\/users/, [{ label: "Users" }]],
   [/^\/subscriptions/, [{ label: "Subscriptions" }]],
+  [/^\/ai-usage/, [{ label: "AI usage" }]],
   [/^\/settings/, [{ label: "Settings" }]],
 ];
 

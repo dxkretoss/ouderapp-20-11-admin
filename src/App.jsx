@@ -11,6 +11,7 @@ const Users = lazy(() => import("@/pages/Users"));
 const UserDetail = lazy(() => import("@/pages/UserDetail"));
 const Subscriptions = lazy(() => import("@/pages/Subscriptions"));
 const Settings = lazy(() => import("@/pages/Settings"));
+const AiUsage = lazy(() => import("@/pages/AiUsage"));
 
 function NotFound() {
   return (
@@ -30,6 +31,7 @@ export default function App() {
         <Route path="users" element={<Suspense fallback={<Spinner />}><Users /></Suspense>} />
         <Route path="users/:id" element={<Suspense fallback={<Spinner />}><UserDetail /></Suspense>} />
         <Route path="subscriptions" element={<Suspense fallback={<Spinner />}><Subscriptions /></Suspense>} />
+        <Route path="ai-usage" element={<Suspense fallback={<Spinner />}><AiUsage /></Suspense>} />
         <Route path="settings" element={<Suspense fallback={<Spinner />}><Settings /></Suspense>} />
         <Route path="*" element={<NotFound />} />
       </Route>
